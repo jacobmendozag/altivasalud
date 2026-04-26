@@ -3,7 +3,7 @@
  * Plugin Name: Altiva Diagnóstico Seguro Médico
  * Plugin URI:  https://altivasalud.com
  * Description: Lead magnet interactivo — Diagnóstico de Seguro Médico Privado en España.
- * Version:     1.0.7
+ * Version:     1.0.8
  * Author:      Altiva Salud
  * Author URI:  https://altivasalud.com
  * License:     GPL-2.0-or-later
@@ -32,7 +32,7 @@ define( 'ALTIVA_DIAG_SAVE_TO_DB', true );
 
 // ═══════════════════════════════════════════════════════════════════════════════
 
-define( 'ALTIVA_DIAG_VERSION', '1.0.7' );
+define( 'ALTIVA_DIAG_VERSION', '1.0.8' );
 
 class Altiva_Diagnostico {
 

@@ -592,8 +592,8 @@
 
     // Need
     var needMap = {
-      specialists_consultations: [],
-      medical_tests_followup:    [],
+      specialists_consultations: [['specialists_score', 5]],
+      medical_tests_followup:    [['medical_tests_score', 5]],
       family_peace:              [['family_score', 5], ['no_copay_score', 3]],
       public_private_complement: [['no_hospitalization_score', 5]],
       visa_residence_students:   [['international_score', 10], ['lead_score_altiva', 10]],
@@ -1507,14 +1507,8 @@
     }
 
     if (state.currentScreen === 'gate' || state.currentStep > TOTAL_STEPS) {
-      var prog = renderProgressBar(TOTAL_STEPS, TOTAL_STEPS);
-      ROOT.appendChild(prog);
-      var gateWrap = el('div', 'as-wrap');
-      ROOT.appendChild(gateWrap);
       trackEvent('lead_form_viewed');
-      ROOT.innerHTML = '';
-      var gateProgress = renderProgressBar(TOTAL_STEPS, TOTAL_STEPS);
-      ROOT.appendChild(gateProgress);
+      ROOT.appendChild(renderProgressBar(TOTAL_STEPS, TOTAL_STEPS));
       ROOT.appendChild(renderGate());
       return;
     }

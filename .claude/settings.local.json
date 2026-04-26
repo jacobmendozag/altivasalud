@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push *)",
+      "Read(//Users/jacobmendoza/**)",
+      "Read(//Users/jacobmendoza/.ssh/**)",
+      "Bash(gh auth *)",
+      "Bash(git -C \"/Users/jacobmendoza/Library/Mobile Documents/com~apple~CloudDocs/Agencia SEO & WD/Proyectos SERPNET/ALTIVASALUD\" remote set-url origin https://github.com/jacobmendoza/altivasalud.git)",
+      "Bash(git -C \"/Users/jacobmendoza/Library/Mobile Documents/com~apple~CloudDocs/Agencia SEO & WD/Proyectos SERPNET/ALTIVASALUD\" remote -v)",
+      "Bash(git -C \"/Users/jacobmendoza/Library/Mobile Documents/com~apple~CloudDocs/Agencia SEO & WD/Proyectos SERPNET/ALTIVASALUD\" push -u origin main)",
+      "Bash(git remote *)"
+    ]
+  }
+}
