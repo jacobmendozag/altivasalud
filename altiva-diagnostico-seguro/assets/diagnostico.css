@@ -1,0 +1,1353 @@
+/* ============================================================
+   Altiva Diagnóstico — CSS v1.0.0
+   Mobile-first · Identidad Altiva Salud
+   ============================================================ */
+
+:root {
+  --as-blue:        #1296F3;
+  --as-blue-dark:   #061D38;
+  --as-blue-mid:    #006FD1;
+  --as-mint:        #18FFD2;
+  --as-bg:          #F7FCFF;
+  --as-white:       #FFFFFF;
+  --as-grey:        #5F6F85;
+  --as-grey-light:  #E8F0F8;
+  --as-text:        #061D38;
+  --as-success:     #18FFD2;
+  --as-radius:      18px;
+  --as-radius-lg:   28px;
+  --as-shadow:      0 22px 70px rgba(6,29,56,0.13);
+  --as-shadow-hover:0 14px 34px rgba(18,150,243,0.20);
+  --as-transition:  0.22s ease;
+}
+
+/* ── Reset mínimo ── */
+#altiva-diagnostico *,
+#altiva-diagnostico *::before,
+#altiva-diagnostico *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Contenedor raíz ── */
+#altiva-diagnostico {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  color: var(--as-text);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(24,255,210,0.18), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(18,150,243,0.14), transparent 30%),
+    linear-gradient(145deg, #F7FCFF 0%, #EEF8FF 100%);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ── Wrapper interior ── */
+.as-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 18px 48px;
+}
+
+/* ============================================================
+   BARRA DE PROGRESO
+   ============================================================ */
+.as-progress-bar {
+  width: 100%;
+  height: 5px;
+  background: var(--as-grey-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.as-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--as-blue), var(--as-mint));
+  transition: width 0.45s cubic-bezier(.4,0,.2,1);
+  border-radius: 0 3px 3px 0;
+}
+
+.as-progress-label {
+  text-align: right;
+  font-size: 12px;
+  color: var(--as-grey);
+  padding: 6px 0 0;
+}
+
+/* ============================================================
+   PANTALLA HERO
+   ============================================================ */
+.as-screen-hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(38px, 7vw, 84px) 16px;
+}
+
+.as-hero-card {
+  background: var(--as-white);
+  border-radius: var(--as-radius-lg);
+  box-shadow: var(--as-shadow);
+  padding: clamp(34px, 5vw, 58px) clamp(24px, 5vw, 62px);
+  max-width: 860px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid rgba(18,150,243,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.as-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: -120px -120px auto auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: rgba(24,255,210,0.18);
+  pointer-events: none;
+}
+
+.as-hero-card::after {
+  content: "";
+  position: absolute;
+  left: -90px;
+  bottom: -110px;
+  width: 250px;
+  height: 250px;
+  border-radius: 999px;
+  background: rgba(18,150,243,0.09);
+  pointer-events: none;
+}
+
+.as-hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.as-hero-badge {
+  display: inline-block;
+  background: var(--as-blue);
+  color: var(--as-white);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 7px 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 18px rgba(18,150,243,0.22);
+}
+
+.as-hero-card h1 {
+  font-size: clamp(34px, 5.2vw, 52px);
+  font-weight: 850;
+  color: var(--as-blue-dark);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  max-width: 760px;
+  margin: 0 auto 18px;
+}
+
+.as-hero-card .as-subtitle {
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: var(--as-blue-mid);
+  font-weight: 750;
+  line-height: 1.35;
+  max-width: 780px;
+  margin: 0 auto 18px;
+}
+
+.as-hero-card .as-support-text {
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--as-grey);
+  line-height: 1.72;
+  max-width: 720px;
+  margin: 0 auto 30px;
+}
+
+.as-microcopy {
+  font-size: 15px;
+  color: var(--as-grey);
+  margin-top: 16px;
+}
+
+/* ============================================================
+   PANTALLAS DE PASO
+   ============================================================ */
+.as-screen-step {
+  padding: 32px 0;
+  animation: asFadeIn 0.28s ease;
+}
+
+@keyframes asFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.as-step-header {
+  margin-bottom: 24px;
+}
+
+.as-step-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--as-blue);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.as-step-question {
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+  color: var(--as-blue-dark);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.as-step-clarification {
+  font-size: 13px;
+  color: var(--as-grey);
+  line-height: 1.55;
+  background: var(--as-grey-light);
+  border-left: 3px solid var(--as-blue);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 8px;
+}
+
+/* ── Opciones de selección ── */
+.as-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.as-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--as-white);
+  border: 2px solid var(--as-grey-light);
+  border-radius: var(--as-radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  color: var(--as-text);
+  font-family: inherit;
+  line-height: 1.4;
+  transition: border-color var(--as-transition), box-shadow var(--as-transition), background var(--as-transition);
+  min-height: 52px;
+  width: 100%;
+}
+
+.as-option:hover,
+.as-option:focus {
+  border-color: var(--as-blue);
+  box-shadow: var(--as-shadow-hover);
+  outline: none;
+}
+
+.as-option.is-selected {
+  border-color: var(--as-blue);
+  background: rgba(18,150,243,0.07);
+  box-shadow: var(--as-shadow-hover);
+}
+
+.as-option.is-selected .as-option-icon {
+  background: var(--as-blue);
+  color: var(--as-white);
+}
+
+.as-option-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--as-grey-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--as-blue);
+  transition: background var(--as-transition), color var(--as-transition);
+}
+
+.as-option-text {
+  flex: 1;
+}
+
+.as-option-microcopy {
+  display: block;
+  font-size: 12px;
+  color: var(--as-grey);
+  margin-top: 4px;
+}
+
+/* ── Select nativo ── */
+.as-select-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.as-select {
+  width: 100%;
+  padding: 13px 40px 13px 14px;
+  border: 2px solid var(--as-grey-light);
+  border-radius: var(--as-radius);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--as-text);
+  background: var(--as-white);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--as-transition);
+}
+
+.as-select:focus {
+  border-color: var(--as-blue);
+  outline: none;
+}
+
+.as-select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--as-grey);
+}
+
+/* ── Navegación inferior ── */
+.as-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.as-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--as-radius);
+  border: none;
+  cursor: pointer;
+  padding: 14px 24px;
+  min-height: 52px;
+  transition: background var(--as-transition), transform var(--as-transition), box-shadow var(--as-transition);
+  text-decoration: none;
+}
+
+.as-btn:focus {
+  outline: 3px solid var(--as-blue);
+  outline-offset: 2px;
+}
+
+.as-btn-primary {
+  background: var(--as-blue);
+  color: var(--as-white);
+  flex: 1;
+}
+
+.as-btn-primary:hover {
+  background: var(--as-blue-mid);
+  box-shadow: var(--as-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.as-btn-secondary {
+  background: var(--as-grey-light);
+  color: var(--as-blue-dark);
+  min-width: 52px;
+}
+
+.as-btn-secondary:hover {
+  background: #d0dde9;
+}
+
+.as-btn-hero {
+  background: linear-gradient(135deg, var(--as-blue), var(--as-blue-mid));
+  color: var(--as-white);
+  font-size: 18px;
+  padding: 17px 34px;
+  min-height: 60px;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(18,150,243,0.28);
+}
+
+.as-btn-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(18,150,243,0.34);
+}
+
+.as-btn-whatsapp {
+  background: #25D366;
+  color: var(--as-white);
+  width: 100%;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.as-btn-whatsapp:hover {
+  background: #1fba59;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   PANTALLA INTERMEDIA — "Tu diagnóstico está casi listo"
+   ============================================================ */
+.as-screen-gate {
+  padding: 32px 0;
+  animation: asFadeIn 0.28s ease;
+}
+
+.as-gate-card {
+  background: var(--as-white);
+  border-radius: var(--as-radius);
+  box-shadow: var(--as-shadow);
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.as-gate-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.as-gate-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--as-blue-dark);
+  margin-bottom: 10px;
+}
+
+.as-gate-card p {
+  font-size: 15px;
+  color: var(--as-grey);
+  line-height: 1.55;
+}
+
+/* ── Formulario ── */
+.as-form-group {
+  margin-bottom: 16px;
+}
+
+.as-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--as-blue-dark);
+  margin-bottom: 6px;
+}
+
+.as-form-group .as-required {
+  color: var(--as-blue);
+}
+
+.as-input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 2px solid var(--as-grey-light);
+  border-radius: var(--as-radius);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--as-text);
+  background: var(--as-white);
+  transition: border-color var(--as-transition);
+}
+
+.as-input:focus {
+  border-color: var(--as-blue);
+  outline: none;
+}
+
+.as-input.has-error {
+  border-color: #e53e3e;
+}
+
+.as-field-error {
+  font-size: 12px;
+  color: #e53e3e;
+  margin-top: 4px;
+}
+
+/* ── Radio de contacto preferido ── */
+.as-contact-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.as-contact-option {
+  flex: 1;
+  min-width: 90px;
+  text-align: center;
+  padding: 10px 8px;
+  border: 2px solid var(--as-grey-light);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--as-text);
+  background: var(--as-white);
+  font-family: inherit;
+  transition: border-color var(--as-transition), background var(--as-transition);
+  min-height: 44px;
+}
+
+.as-contact-option.is-selected {
+  border-color: var(--as-blue);
+  background: rgba(18,150,243,0.07);
+  color: var(--as-blue);
+}
+
+/* ── Consentimientos ── */
+.as-consent-group {
+  margin-bottom: 14px;
+}
+
+.as-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--as-grey);
+  line-height: 1.5;
+}
+
+.as-consent-label input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--as-blue);
+  cursor: pointer;
+}
+
+.as-consent-label a {
+  color: var(--as-blue);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   PANTALLA RESULTADO
+   ============================================================ */
+.as-screen-result {
+  padding: 32px 0;
+  animation: asFadeIn 0.32s ease;
+}
+
+.as-result-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.as-result-header .as-result-badge {
+  display: inline-block;
+  background: var(--as-mint);
+  color: var(--as-blue-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 14px;
+}
+
+.as-result-header h2 {
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: 700;
+  color: var(--as-blue-dark);
+  margin-bottom: 8px;
+}
+
+.as-result-header .as-result-route-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--as-blue);
+  margin-bottom: 6px;
+}
+
+.as-result-card {
+  background: var(--as-white);
+  border-radius: var(--as-radius);
+  box-shadow: var(--as-shadow);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.as-result-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--as-blue-dark);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--as-grey-light);
+}
+
+.as-result-card p {
+  font-size: 14px;
+  color: var(--as-grey);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.as-result-card p:last-child {
+  margin-bottom: 0;
+}
+
+.as-result-card .as-review-list {
+  font-size: 14px;
+  color: var(--as-text);
+  line-height: 1.7;
+}
+
+.as-additional-rec {
+  background: rgba(18,150,243,0.05);
+  border: 1px solid rgba(18,150,243,0.15);
+  border-radius: var(--as-radius);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+
+.as-additional-rec strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--as-blue);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.as-additional-rec p {
+  font-size: 13px;
+  color: var(--as-grey);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.as-result-cta-block {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.as-result-cta-block .as-cta-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--as-blue-dark);
+  margin-bottom: 12px;
+}
+
+/* ── Tarjeta de score ── */
+.as-score-pill {
+  display: inline-block;
+  background: var(--as-blue-dark);
+  color: var(--as-mint);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 5px 16px;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   LAYOUT DESKTOP — dos columnas
+   ============================================================ */
+@media (min-width: 760px) {
+  .as-wrap {
+    padding: 0 32px 60px;
+  }
+
+  .as-step-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .as-sidebar-card {
+    position: sticky;
+    top: 40px;
+    background: var(--as-white);
+    border-radius: var(--as-radius);
+    box-shadow: var(--as-shadow);
+    padding: 24px;
+  }
+
+  .as-sidebar-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--as-blue-dark);
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--as-grey-light);
+    padding-bottom: 10px;
+  }
+
+  .as-sidebar-item {
+    font-size: 13px;
+    color: var(--as-grey);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .as-sidebar-item strong {
+    color: var(--as-blue-dark);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1px;
+  }
+
+  .as-options {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.as-hidden {
+  display: none !important;
+}
+
+.as-text-center {
+  text-align: center;
+}
+
+.as-mt-8  { margin-top: 8px; }
+.as-mt-16 { margin-top: 16px; }
+.as-mt-24 { margin-top: 24px; }
+
+/* ── Focus visible global ── */
+#altiva-diagnostico *:focus-visible {
+  outline: 3px solid var(--as-blue);
+  outline-offset: 2px;
+}
+
+
+/* Ajustes premium para mobile */
+@media (max-width: 640px) {
+  .as-screen-hero {
+    min-height: auto;
+    padding: 22px 0 32px;
+  }
+
+  .as-hero-card {
+    border-radius: 24px;
+    padding: 30px 20px;
+  }
+
+  .as-hero-card h1 {
+    font-size: 30px;
+    line-height: 1.08;
+  }
+
+  .as-hero-card .as-subtitle {
+    font-size: 18px;
+  }
+
+  .as-hero-card .as-support-text {
+    font-size: 15px;
+    line-height: 1.58;
+  }
+
+  .as-btn-hero {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ============================================================
+/* ============================================================
+   ALTIVA DIAGNÓSTICO — LANDING PREMIUM v1.0.5
+   Director creativo + UX/CRO · Gutenberg · mobile-first
+   ============================================================ */
+
+#altiva-diagnostico {
+  min-height: auto;
+  background:
+    radial-gradient(circle at 4% 8%, rgba(24,255,210,0.22), transparent 28%),
+    radial-gradient(circle at 96% 10%, rgba(18,150,243,0.16), transparent 30%),
+    linear-gradient(145deg, #F8FDFF 0%, #EEF8FF 100%);
+  padding: 0;
+}
+
+#altiva-diagnostico .as-wrap {
+  max-width: 1120px;
+}
+
+.as-screen-hero {
+  min-height: auto;
+  padding: clamp(28px, 5vw, 56px) 18px;
+  align-items: center;
+}
+
+.as-hero-card.as-hero-card-v2 {
+  width: min(1120px, 100%);
+  max-width: 1120px;
+  min-height: auto;
+  padding: clamp(24px, 4vw, 46px);
+  border-radius: 30px;
+  text-align: left;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(18,150,243,0.13);
+  box-shadow: 0 26px 70px rgba(6,29,56,0.12);
+  overflow: hidden;
+}
+
+.as-hero-card.as-hero-card-v2::before {
+  inset: -120px -110px auto auto;
+  width: 260px;
+  height: 260px;
+  background: rgba(24,255,210,0.18);
+}
+
+.as-hero-card.as-hero-card-v2::after {
+  left: auto;
+  right: 34%;
+  bottom: -150px;
+  width: 300px;
+  height: 300px;
+  background: rgba(18,150,243,0.055);
+}
+
+.as-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(310px, 0.72fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+}
+
+.as-hero-content {
+  max-width: 700px;
+}
+
+.as-hero-card.as-hero-card-v2 .as-hero-badge {
+  margin: 0 0 16px;
+  padding: 7px 12px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: .08em;
+}
+
+.as-hero-card.as-hero-card-v2 h1 {
+  max-width: 680px;
+  margin: 0 0 16px;
+  font-size: clamp(34px, 4.1vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: #061D38;
+}
+
+.as-hero-card.as-hero-card-v2 .as-subtitle {
+  max-width: 660px;
+  margin: 0 0 12px;
+  font-size: clamp(18px, 1.75vw, 22px);
+  line-height: 1.38;
+  color: #006FD1;
+  font-weight: 800;
+}
+
+.as-hero-card.as-hero-card-v2 .as-support-text {
+  max-width: 650px;
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.62;
+  color: #5F6F85;
+}
+
+.as-hero-proof {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.as-hero-proof span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #EEF8FF;
+  border: 1px solid rgba(18,150,243,0.14);
+  color: #061D38;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.as-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.as-hero-actions .as-microcopy {
+  margin-top: 0;
+  font-size: 14px;
+  color: #5F6F85;
+}
+
+.as-btn-hero {
+  border-radius: 16px;
+  min-height: 56px;
+  padding: 15px 28px;
+  font-size: 17px;
+  background: linear-gradient(135deg, #1296F3, #006FD1);
+  box-shadow: 0 14px 30px rgba(18,150,243,0.28);
+}
+
+.as-btn-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(18,150,243,0.34);
+}
+
+.as-hero-panel {
+  position: relative;
+  background: linear-gradient(180deg, #061D38 0%, #0B3B6F 100%);
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: clamp(22px, 3vw, 30px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 22px 50px rgba(6,29,56,0.18);
+  overflow: hidden;
+}
+
+.as-hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: -86px -86px auto auto;
+  width: 200px;
+  height: 200px;
+  border-radius: 999px;
+  background: rgba(24,255,210,0.18);
+}
+
+.as-panel-icon {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #18FFD2, #35B7FF);
+  color: #061D38;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.as-hero-panel h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+}
+
+.as-hero-panel ul {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+
+.as-hero-panel li {
+  position: relative;
+  padding-left: 28px;
+  color: rgba(255,255,255,0.86);
+  line-height: 1.36;
+  font-size: 15px;
+}
+
+.as-hero-panel li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #18FFD2;
+  box-shadow: 0 0 0 5px rgba(24,255,210,0.12);
+}
+
+.as-panel-mini {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.as-panel-mini strong,
+.as-panel-mini span { display: block; }
+
+.as-panel-mini strong {
+  color: #18FFD2;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.as-panel-mini span {
+  color: rgba(255,255,255,.88);
+  font-size: 15px;
+}
+
+.as-step-card,
+.as-gate-card,
+.as-result-card {
+  border-radius: 26px;
+  border: 1px solid rgba(18,150,243,0.12);
+}
+
+.as-option { border-radius: 16px; }
+
+@media (max-width: 960px) {
+  .as-hero-layout { grid-template-columns: 1fr; }
+  .as-hero-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px 18px;
+    align-items: start;
+  }
+  .as-hero-panel h2,
+  .as-hero-panel ul,
+  .as-panel-mini { grid-column: 2; }
+  .as-panel-icon { grid-row: 1 / span 3; margin-bottom: 0; }
+}
+
+@media (max-width: 720px) {
+  .as-screen-hero { padding: 20px 12px 34px; }
+  .as-hero-card.as-hero-card-v2 {
+    padding: 26px 18px;
+    border-radius: 24px;
+    text-align: left;
+  }
+  .as-hero-card.as-hero-card-v2 h1 {
+    font-size: clamp(32px, 10vw, 42px);
+    line-height: 1.03;
+  }
+  .as-hero-card.as-hero-card-v2 .as-subtitle { font-size: 18px; }
+  .as-hero-actions { align-items: stretch; }
+  .as-btn-hero { width: 100%; max-width: none; }
+  .as-hero-actions .as-microcopy { width: 100%; text-align: center; }
+  .as-hero-panel { display: block; padding: 22px; }
+  .as-panel-icon { margin-bottom: 18px; }
+}
+
+@media (max-width: 480px) {
+  .as-hero-card.as-hero-card-v2 .as-hero-badge { font-size: 10px; padding: 6px 10px; }
+  .as-hero-card.as-hero-card-v2 .as-support-text { font-size: 15px; }
+  .as-hero-proof span { font-size: 12px; padding: 6px 10px; }
+}
+
+/* ============================================================
+   Altiva Diagnóstico — CSS v1.0.6
+   Gutenberg embedded module · módulo premium compacto
+   ============================================================ */
+
+#altiva-diagnostico {
+  width: 100%;
+  max-width: 1120px;
+  margin: 40px auto;
+  padding: 0 18px;
+  min-height: auto !important;
+  background: transparent !important;
+  color: var(--as-text);
+  isolation: isolate;
+}
+
+#altiva-diagnostico .as-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#altiva-diagnostico .as-progress-bar {
+  position: relative;
+  top: auto;
+  z-index: 2;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 18px;
+}
+
+#altiva-diagnostico .as-progress-label { padding: 8px 0 0; }
+
+#altiva-diagnostico .as-screen-hero {
+  min-height: auto !important;
+  display: block;
+  padding: 0 !important;
+}
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2,
+#altiva-diagnostico .as-hero-card {
+  width: 100%;
+  max-width: 1080px !important;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 44px) !important;
+  text-align: left !important;
+  border-radius: 28px;
+  border: 1px solid rgba(18, 150, 243, 0.14);
+  background:
+    radial-gradient(circle at 0% 100%, rgba(18,150,243,0.08), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(24,255,210,0.14), transparent 28%),
+    #fff;
+  box-shadow: 0 18px 46px rgba(6, 29, 56, 0.11);
+  overflow: hidden;
+}
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2::before,
+#altiva-diagnostico .as-hero-card.as-hero-card-v2::after,
+#altiva-diagnostico .as-hero-card::before,
+#altiva-diagnostico .as-hero-card::after {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+#altiva-diagnostico .as-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: clamp(28px, 5vw, 54px);
+  align-items: center;
+}
+
+#altiva-diagnostico .as-hero-content { max-width: 650px; }
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2 .as-hero-badge,
+#altiva-diagnostico .as-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0 0 16px !important;
+  padding: 7px 12px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: var(--as-blue);
+  color: #fff;
+}
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2 h1,
+#altiva-diagnostico .as-hero-card h1 {
+  max-width: 650px !important;
+  margin: 0 0 14px !important;
+  font-size: clamp(32px, 4vw, 48px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em;
+  color: var(--as-blue-dark);
+  text-align: left !important;
+}
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2 .as-subtitle,
+#altiva-diagnostico .as-hero-card .as-subtitle {
+  max-width: 650px !important;
+  margin: 0 0 14px !important;
+  font-size: clamp(18px, 2vw, 22px) !important;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--as-blue-mid);
+  text-align: left !important;
+}
+
+#altiva-diagnostico .as-hero-card.as-hero-card-v2 .as-support-text,
+#altiva-diagnostico .as-hero-card .as-support-text {
+  max-width: 620px !important;
+  margin: 0 0 22px !important;
+  font-size: 16px !important;
+  line-height: 1.65;
+  color: var(--as-grey);
+  text-align: left !important;
+}
+
+#altiva-diagnostico .as-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+#altiva-diagnostico .as-hero-proof span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--as-blue-dark);
+  background: rgba(18,150,243,0.08);
+  border: 1px solid rgba(18,150,243,0.12);
+}
+
+#altiva-diagnostico .as-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#altiva-diagnostico .as-btn-hero,
+#altiva-diagnostico .as-btn-primary {
+  min-height: 52px;
+  border-radius: 16px;
+  padding: 15px 22px;
+  font-size: 16px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--as-blue), var(--as-blue-mid));
+  box-shadow: 0 12px 26px rgba(18, 150, 243, 0.26);
+}
+
+#altiva-diagnostico .as-hero-actions .as-microcopy,
+#altiva-diagnostico .as-microcopy {
+  margin: 0;
+  font-size: 14px;
+  color: var(--as-grey);
+}
+
+#altiva-diagnostico .as-hero-panel {
+  display: block;
+  position: relative;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #061D38 0%, #0B315D 100%);
+  color: #fff;
+  box-shadow: 0 18px 38px rgba(6, 29, 56, 0.18);
+  overflow: hidden;
+}
+
+#altiva-diagnostico .as-hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: auto -70px -70px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: rgba(24,255,210,0.18);
+}
+
+#altiva-diagnostico .as-hero-panel h2 {
+  position: relative;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+#altiva-diagnostico .as-hero-panel ul {
+  position: relative;
+  display: grid;
+  gap: 13px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#altiva-diagnostico .as-hero-panel li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.38;
+  font-size: 15px;
+}
+
+#altiva-diagnostico .as-hero-panel li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: -2px;
+  border-radius: 9px;
+  background: var(--as-mint);
+  color: var(--as-blue-dark);
+  font-weight: 900;
+}
+
+#altiva-diagnostico .as-screen-step,
+#altiva-diagnostico .as-screen-gate,
+#altiva-diagnostico .as-screen-result {
+  padding: 0 !important;
+  margin: 0;
+}
+
+#altiva-diagnostico .as-question-card,
+#altiva-diagnostico .as-form-card,
+#altiva-diagnostico .as-result-card {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  #altiva-diagnostico { margin: 24px auto; padding: 0 14px; }
+  #altiva-diagnostico .as-hero-layout { grid-template-columns: 1fr; gap: 24px; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2,
+  #altiva-diagnostico .as-hero-card { padding: 28px 22px !important; border-radius: 24px; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2 h1,
+  #altiva-diagnostico .as-hero-card h1 { font-size: clamp(30px, 9vw, 40px) !important; }
+  #altiva-diagnostico .as-hero-panel { padding: 22px; }
+}
+
+@media (max-width: 560px) {
+  #altiva-diagnostico { margin: 18px auto; padding: 0 12px; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2,
+  #altiva-diagnostico .as-hero-card { padding: 24px 18px !important; border-radius: 22px; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2 h1,
+  #altiva-diagnostico .as-hero-card h1 { font-size: 30px !important; line-height: 1.06 !important; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2 .as-subtitle,
+  #altiva-diagnostico .as-hero-card .as-subtitle { font-size: 17px !important; }
+  #altiva-diagnostico .as-hero-card.as-hero-card-v2 .as-support-text,
+  #altiva-diagnostico .as-hero-card .as-support-text { font-size: 15px !important; line-height: 1.55; }
+  #altiva-diagnostico .as-hero-actions { align-items: stretch; }
+  #altiva-diagnostico .as-btn-hero { width: 100%; justify-content: center; }
+  #altiva-diagnostico .as-hero-actions .as-microcopy { width: 100%; text-align: center; }
+  #altiva-diagnostico .as-hero-panel li { font-size: 14px; }
+}
+
+/* ============================================================
+   Altiva Diagnóstico — CSS v1.0.7
+   Corrección panel lateral: evita solapamiento de checks/texto
+   ============================================================ */
+#altiva-diagnostico .as-hero-panel { min-width: 0; }
+#altiva-diagnostico .as-hero-panel .as-panel-icon { position: relative; z-index: 1; flex: none; }
+#altiva-diagnostico .as-hero-panel ul { position: relative; z-index: 1; display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+#altiva-diagnostico .as-hero-panel li { position: relative; display: grid !important; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; align-items: start; padding-left: 0 !important; margin: 0; min-width: 0; color: rgba(255,255,255,0.9); line-height: 1.42; font-size: 15px; }
+#altiva-diagnostico .as-hero-panel li::before { content: "✓"; position: static !important; display: inline-flex !important; align-items: center; justify-content: center; width: 24px; height: 24px; min-width: 24px; margin: -2px 0 0 0 !important; border-radius: 9px; background: var(--as-mint); color: var(--as-blue-dark); font-weight: 900; line-height: 1; box-shadow: none !important; }
+#altiva-diagnostico .as-panel-mini { position: relative; z-index: 1; margin-top: 22px; clear: both; }
+#altiva-diagnostico .as-panel-mini strong, #altiva-diagnostico .as-panel-mini span { display: block; }
+@media (min-width: 901px) { #altiva-diagnostico .as-hero-layout { grid-template-columns: minmax(0, 1fr) minmax(340px, 360px); } }
+@media (max-width: 560px) { #altiva-diagnostico .as-hero-panel li { grid-template-columns: 26px minmax(0, 1fr); font-size: 14px; } #altiva-diagnostico .as-hero-panel li::before { width: 22px; height: 22px; min-width: 22px; border-radius: 8px; } }
